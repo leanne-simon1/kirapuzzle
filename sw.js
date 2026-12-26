@@ -1,6 +1,6 @@
 // Keeps the whole site on the device, so it opens without internet.
 // Online, the newest files are always used first.
-const CACHE = 'puzzle-nest-1';
+const CACHE = 'puzzle-nest-2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'fonts/lexend.woff2', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'fonts/opendyslexic-400.woff2', 'fonts/opendyslexic-700.woff2',

@@ -21,7 +21,7 @@
   --shell-faint: #efbda8;
   --yolk: #f4b52a;
   --on-accent: #fff;
-  --mark: 0.8;
+  --mark: 0.8; --won: #ffdf94;
   --font: Lexend, system-ui, sans-serif;
   --track: 0.012em;
   --words: 0.08em;
@@ -33,7 +33,7 @@
     --bg: #0f1e1d; --surface: #172b29; --ink: #e8f1ef; --soft: #a9bfbb; --line: #2e4845; --quiet: #203734;
     --robin: #76d0c8; --robin-tint: #1c4441; --robin-faint: #2f6a65;
     --shell: #f6a68c; --shell-tint: #4b2b22; --shell-faint: #7d4837;
-    --on-accent: #10211f; --mark: 0.36;
+    --on-accent: #10211f; --mark: 0.36; --won: #7a5c14;
   }
 }
 :root[data-theme='dark'] {
@@ -41,7 +41,7 @@
   --bg: #0f1e1d; --surface: #172b29; --ink: #e8f1ef; --soft: #a9bfbb; --line: #2e4845; --quiet: #203734;
   --robin: #76d0c8; --robin-tint: #1c4441; --robin-faint: #2f6a65;
   --shell: #f6a68c; --shell-tint: #4b2b22; --shell-faint: #7d4837;
-  --on-accent: #10211f; --mark: 0.36;
+  --on-accent: #10211f; --mark: 0.36; --won: #7a5c14;
 }
 :root[data-font='atkinson'] { --font: Atkinson, system-ui, sans-serif; --track: 0.02em; --size: 1.125rem; }
 :root[data-font='opendyslexic'] { --font: OpenDyslexic, system-ui, sans-serif; --track: 0; --words: -0.14em; --size: 0.96875rem; }
@@ -214,8 +214,13 @@ svg text { font-family: var(--font); text-anchor: middle; letter-spacing: 0; wor
 .card-face .creature { width: 104%; margin-top: -6%; }
 .flipcard .card-face .creature { width: 98%; margin-top: 0; }
 .up { transform: rotateY(180deg); }
-.card.won .card-face { box-shadow: inset 0 0 0 4px var(--accent); }
-.card.won { opacity: 0.62; }
+.card .card-back { background: var(--accent); }
+.card .card-back .egg { opacity: 1; }
+.card.won .card-face { background: var(--won); box-shadow: inset 0 0 0 4px var(--yolk); }
+.card.won { animation: won 0.45s 0.2s; cursor: default; }
+.won-tick { position: absolute; top: 5%; right: 5%; width: 30%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--won); }
+.won-tick .icon { width: 70%; height: 70%; stroke-width: 4; }
+@keyframes won { 40% { scale: 1.09; } }
 
 .shop .note { width: min(100%, 330px); margin: 0 auto; padding: 14px 22px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); }
 .note li { display: flex; align-items: center; gap: 16px; padding: 5px 0; font-size: 1.15em; font-weight: 500; }
@@ -354,6 +359,7 @@ svg text { font-family: var(--font); text-anchor: middle; letter-spacing: 0; wor
 .step-art .paper, .step-art .cardface { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
 .step-art .cardwon { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
 .step-art .cardback { fill: var(--tint); } .step-art .cardegg { fill: var(--faint); }
+.step-art .deck .cardback { fill: var(--accent); } .step-art .deck .cardegg { fill: var(--tint); } .step-art .deck .cardwon { fill: var(--won); stroke: var(--yolk); }
 .step-art .capsule { stroke: var(--yolk); stroke-width: 17; stroke-linecap: round; opacity: 0.7; } .step-art .capsule.b { stroke: var(--faint); }
 .step-art .wash { fill: var(--tint); } .step-art .yolk { fill: var(--yolk); }
 .step-art .finger { fill: var(--ink); opacity: 0.22; } .step-art .finger-dot { fill: var(--ink); opacity: 0.6; }

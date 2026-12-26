@@ -1,4 +1,4 @@
-import { h } from '../ui.js';
+import { h, ICONS } from '../ui.js';
 import { CREATURES, LINE_IDS, creatureSVG, eggSVG } from '../creatures.js';
 import { range, sample, shuffle } from '../engine/random.js';
 import { plural } from './shared.js';
@@ -59,7 +59,12 @@ export const pairs = {
       open = [];
       if (cards[a].face === cards[b].face) {
         left--;
-        [a, b].forEach((n) => cards[n].card.classList.add('won'));
+        [a, b].forEach((n) => {
+          const { card, name } = cards[n];
+          card.classList.add('won');
+          card.setAttribute('aria-label', `${name}, matched`);
+          card.querySelector('.card-face').append(h('span', { class: 'won-tick', art: ICONS.tick }));
+        });
         sound.good();
         say(`${cards[a].name}!`);
         if (left) return;

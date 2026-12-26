@@ -81,9 +81,9 @@ export const GUIDES = {
   pairs: {
     what: 'Every creature is hiding twice. Turn over two cards at a time to match them.',
     steps: [
-      { art: frame(cardFace(8, 8, 'sprig') + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardBack(33, 48) + cardFace(58, 48, 'embercub')), text: 'Turn over two cards. No match? They flip back.' },
-      { art: frame(cardBack(8, 8) + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardBack(33, 48) + cardBack(58, 48) + finger(20, 26)), text: 'Remember where each creature was.' },
-      { art: frame(cardFace(8, 8, 'sprig', 24, 32, 'cardwon') + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardFace(33, 48, 'sprig', 24, 32, 'cardwon') + cardBack(58, 48)), text: 'Match two and they stay up. Find every pair to win.' },
+      { art: frame(`<g class="deck">${cardFace(8, 8, 'sprig') + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardBack(33, 48) + cardFace(58, 48, 'embercub')}</g>`), text: 'Turn over two cards. No match? They flip back.' },
+      { art: frame(`<g class="deck">${cardBack(8, 8) + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardBack(33, 48) + cardBack(58, 48) + finger(20, 26)}</g>`), text: 'Remember where each creature was.' },
+      { art: frame(`<g class="deck">${cardFace(8, 8, 'sprig', 24, 32, 'cardwon') + cardBack(33, 8) + cardBack(58, 8) + cardBack(8, 48) + cardFace(33, 48, 'sprig', 24, 32, 'cardwon') + cardBack(58, 48)}</g>`), text: 'Match two and they turn gold with a tick. Find every pair to win.' },
     ],
     levels: ['6 pairs.', '10 pairs.', '12 pairs of lookalike families.'],
     stars: 'Use fewer turns to win more stars. For 3 stars: 13 turns on Easy, 22 on Medium, 26 on Hard.',
